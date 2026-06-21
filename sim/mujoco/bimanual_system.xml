@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mujoco model="bimanual_system">
+
+  <compiler angle="radian" autolimits="true" integrator="RK4" timestep="0.001"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" iterations="80" solver="Newton">
+
+    <flag contact="enable" energy="enable"/>
+
+  </option>
+
+  <default>
+
+    <joint armature="0.005"/>
+
+    <geom contype="1" conaffinity="1" friction="0.6 0.02 0.01"/>
+
+  </default>
+
+  <asset>
+
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.4 0.6" rgb2="0.05 0.05 0.12" width="512" height="512"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.22 0.22 0.22" rgb2="0.32 0.32 0.32" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="10 10" specular="0.1"/>
+    <material name="table_mat" rgba="0.5 0.32 0.12 1" specular="0.3"/>
+    <material name="red_mat" rgba="0.85 0.1 0.1 1"/>
+    <material name="green_mat" rgba="0.1 0.85 0.1 1"/>
+    <material name="blue_mat" rgba="0.1 0.1 0.85 1"/>
+    <material name="yellow_mat" rgba="0.85 0.85 0.1 1"/>
+    <material name="torso_mat" rgba="0.3 0.3 0.35 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.8 0.8 0.8" specular="0.3 0.3 0.3"/>
+    <light pos="-1 1 2" dir="0.3 -0.3 -0.8" diffuse="0.4 0.4 0.4"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor_mat"/>
+    <body name="table" pos="0.5 0 0.35">
+      <geom name="table_top" type="box" size="0.5 0.5 0.025" material="table_mat" mass="12"/>
+      <geom name="tleg_0.45_0.45" type="cylinder" pos="0.45 0.45 -0.175" size="0.025 0.175" rgba="0.4 0.25 0.1 1"/>
+      <geom name="tleg_-0.45_0.45" type="cylinder" pos="-0.45 0.45 -0.175" size="0.025 0.175" rgba="0.4 0.25 0.1 1"/>
+      <geom name="tleg_0.45_-0.45" type="cylinder" pos="0.45 -0.45 -0.175" size="0.025 0.175" rgba="0.4 0.25 0.1 1"/>
+      <geom name="tleg_-0.45_-0.45" type="cylinder" pos="-0.45 -0.45 -0.175" size="0.025 0.175" rgba="0.4 0.25 0.1 1"/>
+    </body>
+    <body name="red_cube" pos="0.5 0.15 0.405">
+      <freejoint name="red_cube_freejoint"/>
+      <geom name="red_cube_geom" type="box" size="0.02 0.02 0.02" material="red_mat" mass="0.05"/>
+      <site name="red_cube_site" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <body name="green_cube" pos="0.5 -0.15 0.405">
+      <freejoint name="green_cube_freejoint"/>
+      <geom name="green_cube_geom" type="box" size="0.02 0.02 0.02" material="green_mat" mass="0.05"/>
+      <site name="green_cube_site" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <body name="blue_cube" pos="0.65 0.0 0.405">
+      <freejoint name="blue_cube_freejoint"/>
+      <geom name="blue_cube_geom" type="box" size="0.02 0.02 0.02" material="blue_mat" mass="0.05"/>
+      <site name="blue_cube_site" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <body name="yellow_cyl" pos="0.4 0.0 0.41">
+      <freejoint name="yellow_cyl_freejoint"/>
+      <geom name="yellow_cyl_geom" type="cylinder" size="0.02 0.03" material="yellow_mat" mass="0.06"/>
+      <site name="yellow_cyl_site" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <camera name="overhead_cam" pos="0.5 0.8 1.5" xyaxes="1 0 0 0 -1 0" fovy="55"/>
+    <body name="torso" pos="0 0 0.37">
+      <geom name="torso_base" type="box" size="0.08 0.15 0.06" material="torso_mat" mass="3.0"/>
+      <geom name="torso_back" type="box" size="0.04 0.15 0.15" pos="-0.04 0 0.1" material="torso_mat" mass="2.0"/>
+      <body name="L_shoulder_mount" pos="0 0.25 0.18">
+        <geom name="L_shoulder_mount_geom" type="sphere" size="0.03" rgba="0.4 0.4 0.45 1" mass="0.3"/>
+                <body name="L_arm_mount" pos="0 0 0">
+                  <geom name="L_mount_geom" type="cylinder" size="0.04 0.025" rgba="0.45 0.45 0.45 1" mass="0.5"/>
+                  <body name="L_shoulder" pos="0 0 0.03">
+                    <joint name="L_shoulder_yaw" type="hinge" axis="0 0 1" range="-3.14 -1.57" damping="5"/>
+                    <geom name="L_shoulder_geom" type="sphere" size="0.035" rgba="0.2 0.2 0.7 1" mass="0.3"/>
+                    <body name="L_upper_arm" pos="0 0 0">
+                      <joint name="L_shoulder_pitch" type="hinge" axis="0 1 0" range="-1.57 1.57" damping="5"/>
+                      <geom name="L_upper_arm_geom" type="cylinder" fromto="0 0 0 0 0 -0.3" size="0.03" rgba="0.3 0.3 0.8 1" mass="0.8"/>
+                      <body name="L_ua_roll" pos="0 0 0">
+                        <joint name="L_shoulder_roll" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="3"/>
+                        <body name="L_elbow_body" pos="0 0 -0.3">
+                          <joint name="L_elbow_pitch" type="hinge" axis="0 1 0" range="-2.3 0" damping="3"/>
+                          <geom name="L_elbow_geom" type="sphere" size="0.028" rgba="0.5 0.5 0.5 1" mass="0.15"/>
+                          <geom name="L_forearm_geom" type="cylinder" fromto="0 0 0 0 0 -0.25" size="0.025" rgba="0.35 0.35 0.75 1" mass="0.6"/>
+                          <body name="L_wrist_yaw_body" pos="0 0 -0.25">
+                            <joint name="L_wrist_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="1"/>
+                            <geom name="L_wrist_geom" type="sphere" size="0.022" rgba="0.5 0.5 0.5 1" mass="0.08"/>
+                            <body name="L_wrist_pitch_body" pos="0 0 0">
+                              <joint name="L_wrist_pitch" type="hinge" axis="0 1 0" range="-1.0 1.0" damping="1"/>
+                              <body name="L_wrist_roll_body" pos="0 0 0">
+                                <joint name="L_wrist_roll" type="hinge" axis="0 0 1" range="-3.14 3.14" damping="0.5"/>
+                                <body name="L_palm" pos="0 0 -0.03">
+                                  <geom name="L_palm_geom" type="box" size="0.03 0.02 0.015" rgba="0.2 0.6 0.2 1" mass="0.15"/>
+                                  <camera name="L_wrist_cam" pos="0.04 0 0.01" xyaxes="0 -1 0 0 0 1" fovy="90"/>
+                                  <body name="L_l_finger" pos="0 0.02 -0.02">
+                                    <joint name="L_l_finger_joint" type="hinge" axis="0 0 1" range="0 0.04" damping="0.5"/>
+                                    <geom name="L_l_finger_geom" type="box" size="0.006 0.004 0.025" rgba="0.15 0.5 0.15 1" mass="0.02" friction="1 0.01 0.001"/>
+                                    <geom name="L_l_fingertip" type="sphere" size="0.006" pos="0 0 -0.025" rgba="0.9 0.9 0.1 1" mass="0.005"/>
+                                    <site name="L_l_fingertip_site" pos="0 0 -0.025" size="0.003" rgba="1 1 0 0"/>
+                                  </body>
+                                  <body name="L_r_finger" pos="0 -0.02 -0.02">
+                                    <joint name="L_r_finger_joint" type="hinge" axis="0 0 -1" range="0 0.04" damping="0.5"/>
+                                    <geom name="L_r_finger_geom" type="box" size="0.006 0.004 0.025" rgba="0.15 0.5 0.15 1" mass="0.02" friction="1 0.01 0.001"/>
+                                    <geom name="L_r_fingertip" type="sphere" size="0.006" pos="0 0 -0.025" rgba="0.9 0.9 0.1 1" mass="0.005"/>
+                                    <site name="L_r_fingertip_site" pos="0 0 -0.025" size="0.003" rgba="1 1 0 0"/>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+      </body>
+      <body name="R_shoulder_mount" pos="0 -0.25 0.18">
+        <geom name="R_shoulder_mount_geom" type="sphere" size="0.03" rgba="0.4 0.4 0.45 1" mass="0.3"/>
+                <body name="R_arm_mount" pos="0 0 0">
+                  <geom name="R_mount_geom" type="cylinder" size="0.04 0.025" rgba="0.45 0.45 0.45 1" mass="0.5"/>
+                  <body name="R_shoulder" pos="0 0 0.03">
+                    <joint name="R_shoulder_yaw" type="hinge" axis="0 0 1" range="1.57 3.14" damping="5"/>
+                    <geom name="R_shoulder_geom" type="sphere" size="0.035" rgba="0.2 0.2 0.7 1" mass="0.3"/>
+                    <body name="R_upper_arm" pos="0 0 0">
+                      <joint name="R_shoulder_pitch" type="hinge" axis="0 1 0" range="-1.57 1.57" damping="5"/>
+                      <geom name="R_upper_arm_geom" type="cylinder" fromto="0 0 0 0 0 -0.3" size="0.03" rgba="0.3 0.3 0.8 1" mass="0.8"/>
+                      <body name="R_ua_roll" pos="0 0 0">
+                        <joint name="R_shoulder_roll" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="3"/>
+                        <body name="R_elbow_body" pos="0 0 -0.3">
+                          <joint name="R_elbow_pitch" type="hinge" axis="0 1 0" range="-2.3 0" damping="3"/>
+                          <geom name="R_elbow_geom" type="sphere" size="0.028" rgba="0.5 0.5 0.5 1" mass="0.15"/>
+                          <geom name="R_forearm_geom" type="cylinder" fromto="0 0 0 0 0 -0.25" size="0.025" rgba="0.35 0.35 0.75 1" mass="0.6"/>
+                          <body name="R_wrist_yaw_body" pos="0 0 -0.25">
+                            <joint name="R_wrist_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="1"/>
+                            <geom name="R_wrist_geom" type="sphere" size="0.022" rgba="0.5 0.5 0.5 1" mass="0.08"/>
+                            <body name="R_wrist_pitch_body" pos="0 0 0">
+                              <joint name="R_wrist_pitch" type="hinge" axis="0 1 0" range="-1.0 1.0" damping="1"/>
+                              <body name="R_wrist_roll_body" pos="0 0 0">
+                                <joint name="R_wrist_roll" type="hinge" axis="0 0 1" range="-3.14 3.14" damping="0.5"/>
+                                <body name="R_palm" pos="0 0 -0.03">
+                                  <geom name="R_palm_geom" type="box" size="0.03 0.02 0.015" rgba="0.2 0.6 0.2 1" mass="0.15"/>
+                                  <camera name="R_wrist_cam" pos="0.04 0 0.01" xyaxes="0 -1 0 0 0 1" fovy="90"/>
+                                  <body name="R_l_finger" pos="0 0.02 -0.02">
+                                    <joint name="R_l_finger_joint" type="hinge" axis="0 0 1" range="0 0.04" damping="0.5"/>
+                                    <geom name="R_l_finger_geom" type="box" size="0.006 0.004 0.025" rgba="0.15 0.5 0.15 1" mass="0.02" friction="1 0.01 0.001"/>
+                                    <geom name="R_l_fingertip" type="sphere" size="0.006" pos="0 0 -0.025" rgba="0.9 0.9 0.1 1" mass="0.005"/>
+                                    <site name="R_l_fingertip_site" pos="0 0 -0.025" size="0.003" rgba="1 1 0 0"/>
+                                  </body>
+                                  <body name="R_r_finger" pos="0 -0.02 -0.02">
+                                    <joint name="R_r_finger_joint" type="hinge" axis="0 0 -1" range="0 0.04" damping="0.5"/>
+                                    <geom name="R_r_finger_geom" type="box" size="0.006 0.004 0.025" rgba="0.15 0.5 0.15 1" mass="0.02" friction="1 0.01 0.001"/>
+                                    <geom name="R_r_fingertip" type="sphere" size="0.006" pos="0 0 -0.025" rgba="0.9 0.9 0.1 1" mass="0.005"/>
+                                    <site name="R_r_fingertip_site" pos="0 0 -0.025" size="0.003" rgba="1 1 0 0"/>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="L_l_fingertip" geom2="red_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_r_fingertip" geom2="red_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_l_fingertip" geom2="green_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_r_fingertip" geom2="green_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_l_fingertip" geom2="blue_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_r_fingertip" geom2="blue_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_l_fingertip" geom2="yellow_cyl_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_r_fingertip" geom2="yellow_cyl_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="L_l_finger_geom" geom2="L_r_finger_geom" condim="3" friction="0.5 0.5 0.01 0.01 0.01"/>
+    <pair geom1="R_l_fingertip" geom2="red_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_r_fingertip" geom2="red_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_l_fingertip" geom2="green_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_r_fingertip" geom2="green_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_l_fingertip" geom2="blue_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_r_fingertip" geom2="blue_cube_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_l_fingertip" geom2="yellow_cyl_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_r_fingertip" geom2="yellow_cyl_geom" friction="1.0 1.0 0.01 0.01 0.01" solimp="0.9 0.95 0.005"/>
+    <pair geom1="R_l_finger_geom" geom2="R_r_finger_geom" condim="3" friction="0.5 0.5 0.01 0.01 0.01"/>
+    <pair geom1="L_l_fingertip" geom2="R_l_fingertip" friction="0.8 0.8 0.01 0.01 0.01"/>
+    <pair geom1="L_r_fingertip" geom2="R_r_fingertip" friction="0.8 0.8 0.01 0.01 0.01"/>
+  </contact>
+
+  <actuator>
+    <position name="L_shoulder_yaw_act" joint="L_shoulder_yaw" kp="100.0" kv="20" ctrlrange="-3.14 3.14"/>
+    <position name="L_shoulder_pitch_act" joint="L_shoulder_pitch" kp="100.0" kv="20" ctrlrange="-1.57 1.57"/>
+    <position name="L_shoulder_roll_act" joint="L_shoulder_roll" kp="60.0" kv="10" ctrlrange="-1.57 1.57"/>
+    <position name="L_elbow_pitch_act" joint="L_elbow_pitch" kp="80.0" kv="15" ctrlrange="-2.3 0"/>
+    <position name="L_wrist_yaw_act" joint="L_wrist_yaw" kp="30.0" kv="5" ctrlrange="-1.57 1.57"/>
+    <position name="L_wrist_pitch_act" joint="L_wrist_pitch" kp="30.0" kv="5" ctrlrange="-1.0 1.0"/>
+    <position name="L_wrist_roll_act" joint="L_wrist_roll" kp="20.0" kv="3" ctrlrange="-3.14 3.14"/>
+    <position name="L_l_finger_joint_act" joint="L_l_finger_joint" kp="20" kv="5" ctrlrange="0 0.04"/>
+    <position name="L_r_finger_joint_act" joint="L_r_finger_joint" kp="20" kv="5" ctrlrange="0 0.04"/>
+    <position name="R_shoulder_yaw_act" joint="R_shoulder_yaw" kp="100.0" kv="20" ctrlrange="-3.14 3.14"/>
+    <position name="R_shoulder_pitch_act" joint="R_shoulder_pitch" kp="100.0" kv="20" ctrlrange="-1.57 1.57"/>
+    <position name="R_shoulder_roll_act" joint="R_shoulder_roll" kp="60.0" kv="10" ctrlrange="-1.57 1.57"/>
+    <position name="R_elbow_pitch_act" joint="R_elbow_pitch" kp="80.0" kv="15" ctrlrange="-2.3 0"/>
+    <position name="R_wrist_yaw_act" joint="R_wrist_yaw" kp="30.0" kv="5" ctrlrange="-1.57 1.57"/>
+    <position name="R_wrist_pitch_act" joint="R_wrist_pitch" kp="30.0" kv="5" ctrlrange="-1.0 1.0"/>
+    <position name="R_wrist_roll_act" joint="R_wrist_roll" kp="20.0" kv="3" ctrlrange="-3.14 3.14"/>
+    <position name="R_l_finger_joint_act" joint="R_l_finger_joint" kp="20" kv="5" ctrlrange="0 0.04"/>
+    <position name="R_r_finger_joint_act" joint="R_r_finger_joint" kp="20" kv="5" ctrlrange="0 0.04"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="L_shoulder_yaw_pos" joint="L_shoulder_yaw"/>
+    <jointpos name="L_shoulder_pitch_pos" joint="L_shoulder_pitch"/>
+    <jointpos name="L_shoulder_roll_pos" joint="L_shoulder_roll"/>
+    <jointpos name="L_elbow_pitch_pos" joint="L_elbow_pitch"/>
+    <jointpos name="L_wrist_yaw_pos" joint="L_wrist_yaw"/>
+    <jointpos name="L_wrist_pitch_pos" joint="L_wrist_pitch"/>
+    <jointpos name="L_wrist_roll_pos" joint="L_wrist_roll"/>
+    <jointpos name="L_l_finger_joint_pos" joint="L_l_finger_joint"/>
+    <jointpos name="L_r_finger_joint_pos" joint="L_r_finger_joint"/>
+    <jointvel name="L_shoulder_yaw_vel" joint="L_shoulder_yaw"/>
+    <jointvel name="L_shoulder_pitch_vel" joint="L_shoulder_pitch"/>
+    <jointvel name="L_shoulder_roll_vel" joint="L_shoulder_roll"/>
+    <jointvel name="L_elbow_pitch_vel" joint="L_elbow_pitch"/>
+    <jointvel name="L_wrist_yaw_vel" joint="L_wrist_yaw"/>
+    <jointvel name="L_wrist_pitch_vel" joint="L_wrist_pitch"/>
+    <jointvel name="L_wrist_roll_vel" joint="L_wrist_roll"/>
+    <jointvel name="L_l_finger_joint_vel" joint="L_l_finger_joint"/>
+    <jointvel name="L_r_finger_joint_vel" joint="L_r_finger_joint"/>
+    <framepos name="L_ee_pos" objtype="body" objname="L_palm"/>
+    <framequat name="L_ee_quat" objtype="body" objname="L_palm"/>
+    <force name="L_l_finger_force" site="L_l_fingertip_site"/>
+    <force name="L_r_finger_force" site="L_r_fingertip_site"/>
+    <jointpos name="R_shoulder_yaw_pos" joint="R_shoulder_yaw"/>
+    <jointpos name="R_shoulder_pitch_pos" joint="R_shoulder_pitch"/>
+    <jointpos name="R_shoulder_roll_pos" joint="R_shoulder_roll"/>
+    <jointpos name="R_elbow_pitch_pos" joint="R_elbow_pitch"/>
+    <jointpos name="R_wrist_yaw_pos" joint="R_wrist_yaw"/>
+    <jointpos name="R_wrist_pitch_pos" joint="R_wrist_pitch"/>
+    <jointpos name="R_wrist_roll_pos" joint="R_wrist_roll"/>
+    <jointpos name="R_l_finger_joint_pos" joint="R_l_finger_joint"/>
+    <jointpos name="R_r_finger_joint_pos" joint="R_r_finger_joint"/>
+    <jointvel name="R_shoulder_yaw_vel" joint="R_shoulder_yaw"/>
+    <jointvel name="R_shoulder_pitch_vel" joint="R_shoulder_pitch"/>
+    <jointvel name="R_shoulder_roll_vel" joint="R_shoulder_roll"/>
+    <jointvel name="R_elbow_pitch_vel" joint="R_elbow_pitch"/>
+    <jointvel name="R_wrist_yaw_vel" joint="R_wrist_yaw"/>
+    <jointvel name="R_wrist_pitch_vel" joint="R_wrist_pitch"/>
+    <jointvel name="R_wrist_roll_vel" joint="R_wrist_roll"/>
+    <jointvel name="R_l_finger_joint_vel" joint="R_l_finger_joint"/>
+    <jointvel name="R_r_finger_joint_vel" joint="R_r_finger_joint"/>
+    <framepos name="R_ee_pos" objtype="body" objname="R_palm"/>
+    <framequat name="R_ee_quat" objtype="body" objname="R_palm"/>
+    <force name="R_l_finger_force" site="R_l_fingertip_site"/>
+    <force name="R_r_finger_force" site="R_r_fingertip_site"/>
+  </sensor>
+
+</mujoco>

@@ -1,0 +1,29 @@
+scenario: worker
+description: "Industrial manipulation tasks for factory workers"
+tasks:
+  - name: bin_picking
+    description: "Pick objects from bin and place on conveyor"
+    env: AnthropomorphicArm-v0
+    objects: ["box", "cylinder", "irregular"]
+    success_criteria: "all objects placed in target zone"
+
+  - name: tool_use
+    description: "Pick up and use simple tools (wrench, screwdriver)"
+    env: AnthropomorphicArm-v0
+    objects: ["wrench", "bolt"]
+
+  - name: pipe_inspection
+    description: "Navigate snake arm through pipe for inspection"
+    env: HyperRedundantArm-v0
+    success_criteria: "reach end of pipe without collision"
+
+training:
+  method: SAC
+  timesteps: 2_000_000
+  domain_randomization: medium
+
+deployment:
+  target: real_robot
+  safety_limits: true
+  max_force: 50  # Newtons
+  max_speed: 0.5  # m/s

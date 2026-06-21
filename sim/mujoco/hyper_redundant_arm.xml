@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mujoco model="hyper_redundant_arm">
+
+  <compiler angle="radian" autolimits="true" integrator="RK4" timestep="0.001"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" iterations="50" solver="Newton">
+
+    <flag contact="enable" energy="enable"/>
+
+  </option>
+
+  <default>
+
+    <joint damping="0.5" armature="0.001"/>
+
+    <geom contype="1" conaffinity="1" friction="0.8 0.02 0.01"/>
+
+  </default>
+
+  <asset>
+
+    <texture type="skybox" builtin="gradient" rgb1="0.4 0.5 0.7" rgb2="0.1 0.1 0.2" width="512" height="512"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.25 0.25 0.25" rgb2="0.35 0.35 0.35" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="8 8" specular="0.1" shininess="0.1"/>
+    <material name="table_mat" rgba="0.55 0.35 0.15 1" specular="0.3" shininess="0.3"/>
+    <material name="target_mat" rgba="0.85 0.1 0.1 1" specular="0.5" shininess="0.5"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2.5" dir="0 0 -1" diffuse="0.7 0.7 0.7" specular="0.3 0.3 0.3"/>
+    <geom name="floor" type="plane" size="2 2 0.1" material="floor_mat"/>
+    <body name="table" pos="0.3 0 0.35">
+      <geom name="table_top" type="box" size="0.35 0.3 0.02" material="table_mat" mass="5"/>
+      <geom name="table_leg1" type="cylinder" pos="0.3 0.25 -0.175" size="0.02 0.175" rgba="0.4 0.25 0.1 1"/>
+      <geom name="table_leg2" type="cylinder" pos="-0.3 0.25 -0.175" size="0.02 0.175" rgba="0.4 0.25 0.1 1"/>
+      <geom name="table_leg3" type="cylinder" pos="0.3 -0.25 -0.175" size="0.02 0.175" rgba="0.4 0.25 0.1 1"/>
+      <geom name="table_leg4" type="cylinder" pos="-0.3 -0.25 -0.175" size="0.02 0.175" rgba="0.4 0.25 0.1 1"/>
+    </body>
+    <body name="target_cube" pos="0.4 0 0.40">
+      <freejoint name="target_freejoint"/>
+      <geom name="target_geom" type="box" size="0.02 0.02 0.02" material="target_mat" mass="0.05"/>
+      <site name="target_site" size="0.001" rgba="1 0 0 0"/>
+    </body>
+    <camera name="overhead_cam" pos="0.3 0.4 1.2" xyaxes="1 0 0 0 -1 0" fovy="60"/>
+    <body name="arm_base" pos="0.05 0 0.39">
+      <geom name="base_geom" type="cylinder" size="0.03 0.015" rgba="0.3 0.3 0.3 1" mass="0.5"/>
+            <body name="seg0" pos="0 0 0.03">
+              <joint name="seg0_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.30"/>
+              <joint name="seg0_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.30"/>
+              <geom name="seg0_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+              <site name="seg0_site" size="0.003" rgba="0 1 0 0.4"/>
+              <body name="seg1" pos="0 0 0.03">
+                <joint name="seg1_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.31"/>
+                <joint name="seg1_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.31"/>
+                <geom name="seg1_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                <site name="seg1_site" size="0.003" rgba="0 1 0 0.4"/>
+                <body name="seg2" pos="0 0 0.03">
+                  <joint name="seg2_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.32"/>
+                  <joint name="seg2_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.32"/>
+                  <geom name="seg2_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                  <site name="seg2_site" size="0.003" rgba="0 1 0 0.4"/>
+                  <body name="seg3" pos="0 0 0.03">
+                    <joint name="seg3_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.33"/>
+                    <joint name="seg3_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.33"/>
+                    <geom name="seg3_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                    <site name="seg3_site" size="0.003" rgba="0 1 0 0.4"/>
+                    <body name="seg4" pos="0 0 0.03">
+                      <joint name="seg4_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.34"/>
+                      <joint name="seg4_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.34"/>
+                      <geom name="seg4_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                      <site name="seg4_site" size="0.003" rgba="0 1 0 0.4"/>
+                      <body name="seg5" pos="0 0 0.03">
+                        <joint name="seg5_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.35"/>
+                        <joint name="seg5_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.35"/>
+                        <geom name="seg5_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                        <site name="seg5_site" size="0.003" rgba="0 1 0 0.4"/>
+                        <body name="seg6" pos="0 0 0.03">
+                          <joint name="seg6_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.36"/>
+                          <joint name="seg6_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.36"/>
+                          <geom name="seg6_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                          <site name="seg6_site" size="0.003" rgba="0 1 0 0.4"/>
+                          <body name="seg7" pos="0 0 0.03">
+                            <joint name="seg7_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.37"/>
+                            <joint name="seg7_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.37"/>
+                            <geom name="seg7_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                            <site name="seg7_site" size="0.003" rgba="0 1 0 0.4"/>
+                            <body name="seg8" pos="0 0 0.03">
+                              <joint name="seg8_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.38"/>
+                              <joint name="seg8_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.38"/>
+                              <geom name="seg8_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                              <site name="seg8_site" size="0.003" rgba="0 1 0 0.4"/>
+                              <body name="seg9" pos="0 0 0.03">
+                                <joint name="seg9_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.39"/>
+                                <joint name="seg9_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.39"/>
+                                <geom name="seg9_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                <site name="seg9_site" size="0.003" rgba="0 1 0 0.4"/>
+                                <body name="seg10" pos="0 0 0.03">
+                                  <joint name="seg10_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.40"/>
+                                  <joint name="seg10_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.40"/>
+                                  <geom name="seg10_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                  <site name="seg10_site" size="0.003" rgba="0 1 0 0.4"/>
+                                  <body name="seg11" pos="0 0 0.03">
+                                    <joint name="seg11_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.41"/>
+                                    <joint name="seg11_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.41"/>
+                                    <geom name="seg11_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                    <site name="seg11_site" size="0.003" rgba="0 1 0 0.4"/>
+                                    <body name="seg12" pos="0 0 0.03">
+                                      <joint name="seg12_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.42"/>
+                                      <joint name="seg12_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.42"/>
+                                      <geom name="seg12_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                      <site name="seg12_site" size="0.003" rgba="0 1 0 0.4"/>
+                                      <body name="seg13" pos="0 0 0.03">
+                                        <joint name="seg13_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.43"/>
+                                        <joint name="seg13_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.43"/>
+                                        <geom name="seg13_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                        <site name="seg13_site" size="0.003" rgba="0 1 0 0.4"/>
+                                        <body name="seg14" pos="0 0 0.03">
+                                          <joint name="seg14_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.44"/>
+                                          <joint name="seg14_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.44"/>
+                                          <geom name="seg14_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                          <site name="seg14_site" size="0.003" rgba="0 1 0 0.4"/>
+                                          <body name="seg15" pos="0 0 0.03">
+                                            <joint name="seg15_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.45"/>
+                                            <joint name="seg15_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.45"/>
+                                            <geom name="seg15_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                            <site name="seg15_site" size="0.003" rgba="0 1 0 0.4"/>
+                                            <body name="seg16" pos="0 0 0.03">
+                                              <joint name="seg16_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.46"/>
+                                              <joint name="seg16_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.46"/>
+                                              <geom name="seg16_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                              <site name="seg16_site" size="0.003" rgba="0 1 0 0.4"/>
+                                              <body name="seg17" pos="0 0 0.03">
+                                                <joint name="seg17_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.47"/>
+                                                <joint name="seg17_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.47"/>
+                                                <geom name="seg17_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                                <site name="seg17_site" size="0.003" rgba="0 1 0 0.4"/>
+                                                <body name="seg18" pos="0 0 0.03">
+                                                  <joint name="seg18_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.48"/>
+                                                  <joint name="seg18_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.48"/>
+                                                  <geom name="seg18_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                                  <site name="seg18_site" size="0.003" rgba="0 1 0 0.4"/>
+                                                  <body name="seg19" pos="0 0 0.03">
+                                                    <joint name="seg19_pitch" type="hinge" axis="0 1 0" range="-0.3 0.3" damping="0.49"/>
+                                                    <joint name="seg19_yaw" type="hinge" axis="0 0 1" range="-0.3 0.3" damping="0.49"/>
+                                                    <geom name="seg19_geom" type="cylinder" size="0.02 0.0150" rgba="0.2 0.55 0.75 1" mass="0.02"/>
+                                                    <site name="seg19_site" size="0.003" rgba="0 1 0 0.4"/>
+                                                    <body name="end_effector" pos="0 0 0.03">
+                                                      <geom name="ee_geom" type="sphere" size="0.015" rgba="1 0.5 0 1" mass="0.02"/>
+                                                      <site name="ee_site" size="0.016" rgba="1 0.5 0 0.3"/>
+                                                      <site name="ee_touch_site" type="sphere" size="0.018" rgba="1 1 0 0.2"/>
+                                                      <camera name="wrist_cam" pos="0.03 0 0.01" xyaxes="0 -1 0 0 0 1" fovy="90"/>
+                                                    </body>
+                                                  </body>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="ee_geom" geom2="target_geom" friction="0.8 0.8 0.01 0.01 0.01" solimp="0.9 0.95 0.01"/>
+    <pair geom1="ee_geom" geom2="table_top" friction="0.5 0.5 0.01 0.01 0.01"/>
+  </contact>
+
+  <actuator>
+    <position name="seg0_pitch_act" joint="seg0_pitch" kp="10.0" kv="2.00" ctrlrange="-0.3 0.3"/>
+    <position name="seg0_yaw_act" joint="seg0_yaw" kp="10.0" kv="2.00" ctrlrange="-0.3 0.3"/>
+    <position name="seg1_pitch_act" joint="seg1_pitch" kp="9.8" kv="1.93" ctrlrange="-0.3 0.3"/>
+    <position name="seg1_yaw_act" joint="seg1_yaw" kp="9.8" kv="1.93" ctrlrange="-0.3 0.3"/>
+    <position name="seg2_pitch_act" joint="seg2_pitch" kp="9.5" kv="1.86" ctrlrange="-0.3 0.3"/>
+    <position name="seg2_yaw_act" joint="seg2_yaw" kp="9.5" kv="1.86" ctrlrange="-0.3 0.3"/>
+    <position name="seg3_pitch_act" joint="seg3_pitch" kp="9.2" kv="1.79" ctrlrange="-0.3 0.3"/>
+    <position name="seg3_yaw_act" joint="seg3_yaw" kp="9.2" kv="1.79" ctrlrange="-0.3 0.3"/>
+    <position name="seg4_pitch_act" joint="seg4_pitch" kp="9.0" kv="1.72" ctrlrange="-0.3 0.3"/>
+    <position name="seg4_yaw_act" joint="seg4_yaw" kp="9.0" kv="1.72" ctrlrange="-0.3 0.3"/>
+    <position name="seg5_pitch_act" joint="seg5_pitch" kp="8.8" kv="1.65" ctrlrange="-0.3 0.3"/>
+    <position name="seg5_yaw_act" joint="seg5_yaw" kp="8.8" kv="1.65" ctrlrange="-0.3 0.3"/>
+    <position name="seg6_pitch_act" joint="seg6_pitch" kp="8.5" kv="1.58" ctrlrange="-0.3 0.3"/>
+    <position name="seg6_yaw_act" joint="seg6_yaw" kp="8.5" kv="1.58" ctrlrange="-0.3 0.3"/>
+    <position name="seg7_pitch_act" joint="seg7_pitch" kp="8.2" kv="1.51" ctrlrange="-0.3 0.3"/>
+    <position name="seg7_yaw_act" joint="seg7_yaw" kp="8.2" kv="1.51" ctrlrange="-0.3 0.3"/>
+    <position name="seg8_pitch_act" joint="seg8_pitch" kp="8.0" kv="1.44" ctrlrange="-0.3 0.3"/>
+    <position name="seg8_yaw_act" joint="seg8_yaw" kp="8.0" kv="1.44" ctrlrange="-0.3 0.3"/>
+    <position name="seg9_pitch_act" joint="seg9_pitch" kp="7.8" kv="1.37" ctrlrange="-0.3 0.3"/>
+    <position name="seg9_yaw_act" joint="seg9_yaw" kp="7.8" kv="1.37" ctrlrange="-0.3 0.3"/>
+    <position name="seg10_pitch_act" joint="seg10_pitch" kp="7.5" kv="1.30" ctrlrange="-0.3 0.3"/>
+    <position name="seg10_yaw_act" joint="seg10_yaw" kp="7.5" kv="1.30" ctrlrange="-0.3 0.3"/>
+    <position name="seg11_pitch_act" joint="seg11_pitch" kp="7.2" kv="1.23" ctrlrange="-0.3 0.3"/>
+    <position name="seg11_yaw_act" joint="seg11_yaw" kp="7.2" kv="1.23" ctrlrange="-0.3 0.3"/>
+    <position name="seg12_pitch_act" joint="seg12_pitch" kp="7.0" kv="1.16" ctrlrange="-0.3 0.3"/>
+    <position name="seg12_yaw_act" joint="seg12_yaw" kp="7.0" kv="1.16" ctrlrange="-0.3 0.3"/>
+    <position name="seg13_pitch_act" joint="seg13_pitch" kp="6.8" kv="1.09" ctrlrange="-0.3 0.3"/>
+    <position name="seg13_yaw_act" joint="seg13_yaw" kp="6.8" kv="1.09" ctrlrange="-0.3 0.3"/>
+    <position name="seg14_pitch_act" joint="seg14_pitch" kp="6.5" kv="1.02" ctrlrange="-0.3 0.3"/>
+    <position name="seg14_yaw_act" joint="seg14_yaw" kp="6.5" kv="1.02" ctrlrange="-0.3 0.3"/>
+    <position name="seg15_pitch_act" joint="seg15_pitch" kp="6.2" kv="0.95" ctrlrange="-0.3 0.3"/>
+    <position name="seg15_yaw_act" joint="seg15_yaw" kp="6.2" kv="0.95" ctrlrange="-0.3 0.3"/>
+    <position name="seg16_pitch_act" joint="seg16_pitch" kp="6.0" kv="0.88" ctrlrange="-0.3 0.3"/>
+    <position name="seg16_yaw_act" joint="seg16_yaw" kp="6.0" kv="0.88" ctrlrange="-0.3 0.3"/>
+    <position name="seg17_pitch_act" joint="seg17_pitch" kp="5.8" kv="0.81" ctrlrange="-0.3 0.3"/>
+    <position name="seg17_yaw_act" joint="seg17_yaw" kp="5.8" kv="0.81" ctrlrange="-0.3 0.3"/>
+    <position name="seg18_pitch_act" joint="seg18_pitch" kp="5.5" kv="0.74" ctrlrange="-0.3 0.3"/>
+    <position name="seg18_yaw_act" joint="seg18_yaw" kp="5.5" kv="0.74" ctrlrange="-0.3 0.3"/>
+    <position name="seg19_pitch_act" joint="seg19_pitch" kp="5.2" kv="0.67" ctrlrange="-0.3 0.3"/>
+    <position name="seg19_yaw_act" joint="seg19_yaw" kp="5.2" kv="0.67" ctrlrange="-0.3 0.3"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="seg0_pitch_s" joint="seg0_pitch"/>
+    <jointpos name="seg0_yaw_s" joint="seg0_yaw"/>
+    <jointpos name="seg1_pitch_s" joint="seg1_pitch"/>
+    <jointpos name="seg1_yaw_s" joint="seg1_yaw"/>
+    <jointpos name="seg2_pitch_s" joint="seg2_pitch"/>
+    <jointpos name="seg2_yaw_s" joint="seg2_yaw"/>
+    <jointpos name="seg3_pitch_s" joint="seg3_pitch"/>
+    <jointpos name="seg3_yaw_s" joint="seg3_yaw"/>
+    <jointpos name="seg4_pitch_s" joint="seg4_pitch"/>
+    <jointpos name="seg4_yaw_s" joint="seg4_yaw"/>
+    <jointpos name="seg5_pitch_s" joint="seg5_pitch"/>
+    <jointpos name="seg5_yaw_s" joint="seg5_yaw"/>
+    <jointpos name="seg6_pitch_s" joint="seg6_pitch"/>
+    <jointpos name="seg6_yaw_s" joint="seg6_yaw"/>
+    <jointpos name="seg7_pitch_s" joint="seg7_pitch"/>
+    <jointpos name="seg7_yaw_s" joint="seg7_yaw"/>
+    <jointpos name="seg8_pitch_s" joint="seg8_pitch"/>
+    <jointpos name="seg8_yaw_s" joint="seg8_yaw"/>
+    <jointpos name="seg9_pitch_s" joint="seg9_pitch"/>
+    <jointpos name="seg9_yaw_s" joint="seg9_yaw"/>
+    <jointpos name="seg10_pitch_s" joint="seg10_pitch"/>
+    <jointpos name="seg10_yaw_s" joint="seg10_yaw"/>
+    <jointpos name="seg11_pitch_s" joint="seg11_pitch"/>
+    <jointpos name="seg11_yaw_s" joint="seg11_yaw"/>
+    <jointpos name="seg12_pitch_s" joint="seg12_pitch"/>
+    <jointpos name="seg12_yaw_s" joint="seg12_yaw"/>
+    <jointpos name="seg13_pitch_s" joint="seg13_pitch"/>
+    <jointpos name="seg13_yaw_s" joint="seg13_yaw"/>
+    <jointpos name="seg14_pitch_s" joint="seg14_pitch"/>
+    <jointpos name="seg14_yaw_s" joint="seg14_yaw"/>
+    <jointpos name="seg15_pitch_s" joint="seg15_pitch"/>
+    <jointpos name="seg15_yaw_s" joint="seg15_yaw"/>
+    <jointpos name="seg16_pitch_s" joint="seg16_pitch"/>
+    <jointpos name="seg16_yaw_s" joint="seg16_yaw"/>
+    <jointpos name="seg17_pitch_s" joint="seg17_pitch"/>
+    <jointpos name="seg17_yaw_s" joint="seg17_yaw"/>
+    <jointpos name="seg18_pitch_s" joint="seg18_pitch"/>
+    <jointpos name="seg18_yaw_s" joint="seg18_yaw"/>
+    <jointpos name="seg19_pitch_s" joint="seg19_pitch"/>
+    <jointpos name="seg19_yaw_s" joint="seg19_yaw"/>
+    <jointvel name="seg0_pitch_v" joint="seg0_pitch"/>
+    <jointvel name="seg0_yaw_v" joint="seg0_yaw"/>
+    <jointvel name="seg1_pitch_v" joint="seg1_pitch"/>
+    <jointvel name="seg1_yaw_v" joint="seg1_yaw"/>
+    <jointvel name="seg2_pitch_v" joint="seg2_pitch"/>
+    <jointvel name="seg2_yaw_v" joint="seg2_yaw"/>
+    <jointvel name="seg3_pitch_v" joint="seg3_pitch"/>
+    <jointvel name="seg3_yaw_v" joint="seg3_yaw"/>
+    <jointvel name="seg4_pitch_v" joint="seg4_pitch"/>
+    <jointvel name="seg4_yaw_v" joint="seg4_yaw"/>
+    <jointvel name="seg5_pitch_v" joint="seg5_pitch"/>
+    <jointvel name="seg5_yaw_v" joint="seg5_yaw"/>
+    <jointvel name="seg6_pitch_v" joint="seg6_pitch"/>
+    <jointvel name="seg6_yaw_v" joint="seg6_yaw"/>
+    <jointvel name="seg7_pitch_v" joint="seg7_pitch"/>
+    <jointvel name="seg7_yaw_v" joint="seg7_yaw"/>
+    <jointvel name="seg8_pitch_v" joint="seg8_pitch"/>
+    <jointvel name="seg8_yaw_v" joint="seg8_yaw"/>
+    <jointvel name="seg9_pitch_v" joint="seg9_pitch"/>
+    <jointvel name="seg9_yaw_v" joint="seg9_yaw"/>
+    <jointvel name="seg10_pitch_v" joint="seg10_pitch"/>
+    <jointvel name="seg10_yaw_v" joint="seg10_yaw"/>
+    <jointvel name="seg11_pitch_v" joint="seg11_pitch"/>
+    <jointvel name="seg11_yaw_v" joint="seg11_yaw"/>
+    <jointvel name="seg12_pitch_v" joint="seg12_pitch"/>
+    <jointvel name="seg12_yaw_v" joint="seg12_yaw"/>
+    <jointvel name="seg13_pitch_v" joint="seg13_pitch"/>
+    <jointvel name="seg13_yaw_v" joint="seg13_yaw"/>
+    <jointvel name="seg14_pitch_v" joint="seg14_pitch"/>
+    <jointvel name="seg14_yaw_v" joint="seg14_yaw"/>
+    <jointvel name="seg15_pitch_v" joint="seg15_pitch"/>
+    <jointvel name="seg15_yaw_v" joint="seg15_yaw"/>
+    <jointvel name="seg16_pitch_v" joint="seg16_pitch"/>
+    <jointvel name="seg16_yaw_v" joint="seg16_yaw"/>
+    <jointvel name="seg17_pitch_v" joint="seg17_pitch"/>
+    <jointvel name="seg17_yaw_v" joint="seg17_yaw"/>
+    <jointvel name="seg18_pitch_v" joint="seg18_pitch"/>
+    <jointvel name="seg18_yaw_v" joint="seg18_yaw"/>
+    <jointvel name="seg19_pitch_v" joint="seg19_pitch"/>
+    <jointvel name="seg19_yaw_v" joint="seg19_yaw"/>
+    <framepos name="ee_position" objtype="body" objname="end_effector"/>
+    <framequat name="ee_orientation" objtype="body" objname="end_effector"/>
+    <framelinvel name="ee_linvel" objtype="body" objname="end_effector"/>
+    <touch name="ee_touch" site="ee_touch_site"/>
+    <accelerometer name="ee_accel" site="ee_site"/>
+  </sensor>
+
+</mujoco>

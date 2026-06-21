@@ -1,0 +1,29 @@
+scenario: doctor
+description: "Surgical assistance and medical tool manipulation"
+tasks:
+  - name: tool_handover
+    description: "Hand surgical instruments to surgeon"
+    env: BimanualSystem-v0
+    safety: critical
+
+  - name: endoscope_nav
+    description: "Navigate endoscope through anatomy"
+    env: HyperRedundantArm-v0
+    constraints: "no tissue contact except tip"
+
+  - name: tissue_manipulation
+    description: "Gently retract tissue with soft gripper"
+    env: SoftRoboticArm-v0
+    max_force: 1  # Newtons - very gentle
+
+training:
+  method: [SAC, diffusion_policy]
+  safety_reward_weight: 0.5
+  force_penalty_weight: 0.3
+  domain_randomization: medium
+
+deployment:
+  target: surgical_robot
+  certification: required
+  max_force: 3  # Newtons
+  redundancy: dual_redundant

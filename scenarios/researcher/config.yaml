@@ -1,0 +1,25 @@
+scenario: researcher
+description: "Laboratory automation for researchers"
+tasks:
+  - name: pipetting
+    description: "Precise liquid transfer between vials"
+    env: AnthropomorphicArm-v0
+    precision: 0.001  # 1mm accuracy required
+
+  - name: sample_sorting
+    description: "Sort samples by color/size into racks"
+    env: BimanualSystem-v0
+
+  - name: microscope_slide
+    description: "Place and align slides under microscope"
+    env: SoftRoboticArm-v0  # soft touch for fragile slides
+    max_force: 2  # Newtons
+
+training:
+  method: [diffusion_policy, ACT]
+  demonstrations: 100
+  domain_randomization: easy
+
+deployment:
+  target: lab_robot
+  precision_mode: true

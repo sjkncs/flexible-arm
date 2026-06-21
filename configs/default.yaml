@@ -1,0 +1,38 @@
+# Default training config for flexible-arm project
+simulator: mujoco
+render_mode: rgb_array
+fps: 30
+
+# RL defaults
+rl:
+  algorithm: SAC
+  learning_rate: 3e-4
+  batch_size: 256
+  buffer_size: 1_000_000
+  gamma: 0.99
+  tau: 0.005
+  ent_coef: auto
+  total_timesteps: 1_000_000
+
+# IL defaults
+il:
+  method: diffusion
+  n_demonstrations: 50
+  epochs: 100
+  batch_size: 32
+  lr: 1e-4
+  diffusion_steps: 100
+  action_chunk_size: 16
+
+# VLA defaults
+vla:
+  model: openvla/openvla-7b
+  lora_r: 16
+  lora_alpha: 32
+  lr: 2e-5
+  epochs: 10
+
+# Evaluation
+eval:
+  n_episodes: 100
+  success_threshold: 0.8

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mujoco model="soft_robotic_arm">
+
+  <compiler angle="radian" autolimits="true" integrator="RK4" timestep="0.0005"/>
+
+  <option timestep="0.001" gravity="0 0 -9.81" iterations="100" solver="Newton">
+
+    <flag contact="enable" energy="enable" clampctrl="enable"/>
+
+  </option>
+
+  <default>
+
+    <joint armature="0.001"/>
+
+    <geom contype="1" conaffinity="1" friction="0.4 0.02 0.01"/>
+
+    <tendon width="0.002" rgba="0.6 0.6 0.6 0.8"/>
+
+  </default>
+
+  <asset>
+
+    <texture type="skybox" builtin="gradient" rgb1="0.45 0.55 0.75" rgb2="0.1 0.12 0.2" width="512" height="512"/>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.25 0.25 0.28" rgb2="0.35 0.35 0.38" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="8 8" specular="0.1"/>
+    <material name="table_mat" rgba="0.5 0.35 0.15 1" specular="0.3"/>
+    <material name="soft_mat" rgba="0.85 0.55 0.3 0.9" specular="0.1" shininess="0.05"/>
+    <material name="fragile_mat" rgba="1 0.9 0.9 1" specular="0.05"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2.5" dir="0 0 -1" diffuse="0.7 0.7 0.7" specular="0.3 0.3 0.3"/>
+    <geom name="floor" type="plane" size="2 2 0.1" material="floor_mat"/>
+    <body name="table" pos="0 0 0.25">
+      <geom name="table_top" type="box" size="0.4 0.35 0.02" material="table_mat" mass="6"/>
+      <geom name="tleg1" type="cylinder" pos="0.35 0.3 -0.125" size="0.02 0.125" rgba="0.4 0.25 0.1 1"/>
+      <geom name="tleg2" type="cylinder" pos="-0.35 0.3 -0.125" size="0.02 0.125" rgba="0.4 0.25 0.1 1"/>
+      <geom name="tleg3" type="cylinder" pos="0.35 -0.3 -0.125" size="0.02 0.125" rgba="0.4 0.25 0.1 1"/>
+      <geom name="tleg4" type="cylinder" pos="-0.35 -0.3 -0.125" size="0.02 0.125" rgba="0.4 0.25 0.1 1"/>
+    </body>
+    <body name="fragile_sphere0" pos="0.08 0.05 0.29">
+      <freejoint name="fragile0_freejoint"/>
+      <geom name="fragile0_geom" type="sphere" size="0.015" material="fragile_mat" mass="0.005" solimp="0.5 0.8 0.02" solref="0.04 0.5"/>
+      <site name="fragile0_site" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <body name="fragile_sphere1" pos="-0.05 0.08 0.29">
+      <freejoint name="fragile1_freejoint"/>
+      <geom name="fragile1_geom" type="sphere" size="0.015" material="fragile_mat" mass="0.005" solimp="0.5 0.8 0.02" solref="0.04 0.5"/>
+      <site name="fragile1_site" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <body name="fragile_sphere2" pos="0.05 -0.06 0.29">
+      <freejoint name="fragile2_freejoint"/>
+      <geom name="fragile2_geom" type="sphere" size="0.015" material="fragile_mat" mass="0.005" solimp="0.5 0.8 0.02" solref="0.04 0.5"/>
+      <site name="fragile2_site" size="0.001" rgba="0 0 0 0"/>
+    </body>
+    <camera name="overhead_cam" pos="0 0.5 1.2" xyaxes="1 0 0 0 -1 0" fovy="55"/>
+    <body name="soft_base" pos="0 0 0.29">
+      <geom name="soft_base_geom" type="cylinder" size="0.05 0.02" rgba="0.35 0.35 0.4 1" mass="1.0"/>
+            <body name="soft_seg0" pos="0 0 0.08">
+              <geom name="soft_seg0_geom" type="cylinder" size="0.04 0.0400" rgba="0.85 0.55 0.30 0.9" mass="0.050"/>
+              <site name="soft_seg0_site" size="0.005" rgba="0 1 0 0.3"/>
+              <joint name="soft_seg0_bx" type="hinge" axis="1 0 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+              <joint name="soft_seg0_by" type="hinge" axis="0 1 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+              <joint name="soft_seg0_tw" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="1.5" stiffness="5.0" springref="0"/>
+              <site name="cable0_c0_top" pos="0.0300 0.0000 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+              <site name="cable0_c0_bot" pos="0.0300 0.0000 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+              <site name="cable0_c1_top" pos="-0.0150 0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+              <site name="cable0_c1_bot" pos="-0.0150 0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+              <site name="cable0_c2_top" pos="-0.0150 -0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+              <site name="cable0_c2_bot" pos="-0.0150 -0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+              <body name="soft_seg1" pos="0 0 0.08">
+                <geom name="soft_seg1_geom" type="cylinder" size="0.04 0.0400" rgba="0.85 0.58 0.35 0.9" mass="0.047"/>
+                <site name="soft_seg1_site" size="0.005" rgba="0 1 0 0.3"/>
+                <joint name="soft_seg1_bx" type="hinge" axis="1 0 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                <joint name="soft_seg1_by" type="hinge" axis="0 1 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                <joint name="soft_seg1_tw" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="1.5" stiffness="5.0" springref="0"/>
+                <site name="cable1_c0_top" pos="0.0300 0.0000 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                <site name="cable1_c0_bot" pos="0.0300 0.0000 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                <site name="cable1_c1_top" pos="-0.0150 0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                <site name="cable1_c1_bot" pos="-0.0150 0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                <site name="cable1_c2_top" pos="-0.0150 -0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                <site name="cable1_c2_bot" pos="-0.0150 -0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                <body name="soft_seg2" pos="0 0 0.08">
+                  <geom name="soft_seg2_geom" type="cylinder" size="0.04 0.0400" rgba="0.85 0.61 0.40 0.9" mass="0.044"/>
+                  <site name="soft_seg2_site" size="0.005" rgba="0 1 0 0.3"/>
+                  <joint name="soft_seg2_bx" type="hinge" axis="1 0 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                  <joint name="soft_seg2_by" type="hinge" axis="0 1 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                  <joint name="soft_seg2_tw" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="1.5" stiffness="5.0" springref="0"/>
+                  <site name="cable2_c0_top" pos="0.0300 0.0000 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                  <site name="cable2_c0_bot" pos="0.0300 0.0000 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                  <site name="cable2_c1_top" pos="-0.0150 0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                  <site name="cable2_c1_bot" pos="-0.0150 0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                  <site name="cable2_c2_top" pos="-0.0150 -0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                  <site name="cable2_c2_bot" pos="-0.0150 -0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                  <body name="soft_seg3" pos="0 0 0.08">
+                    <geom name="soft_seg3_geom" type="cylinder" size="0.04 0.0400" rgba="0.85 0.64 0.45 0.9" mass="0.041"/>
+                    <site name="soft_seg3_site" size="0.005" rgba="0 1 0 0.3"/>
+                    <joint name="soft_seg3_bx" type="hinge" axis="1 0 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                    <joint name="soft_seg3_by" type="hinge" axis="0 1 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                    <joint name="soft_seg3_tw" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="1.5" stiffness="5.0" springref="0"/>
+                    <site name="cable3_c0_top" pos="0.0300 0.0000 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                    <site name="cable3_c0_bot" pos="0.0300 0.0000 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                    <site name="cable3_c1_top" pos="-0.0150 0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                    <site name="cable3_c1_bot" pos="-0.0150 0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                    <site name="cable3_c2_top" pos="-0.0150 -0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                    <site name="cable3_c2_bot" pos="-0.0150 -0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                    <body name="soft_seg4" pos="0 0 0.08">
+                      <geom name="soft_seg4_geom" type="cylinder" size="0.04 0.0400" rgba="0.85 0.67 0.50 0.9" mass="0.038"/>
+                      <site name="soft_seg4_site" size="0.005" rgba="0 1 0 0.3"/>
+                      <joint name="soft_seg4_bx" type="hinge" axis="1 0 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                      <joint name="soft_seg4_by" type="hinge" axis="0 1 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                      <joint name="soft_seg4_tw" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="1.5" stiffness="5.0" springref="0"/>
+                      <site name="cable4_c0_top" pos="0.0300 0.0000 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                      <site name="cable4_c0_bot" pos="0.0300 0.0000 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                      <site name="cable4_c1_top" pos="-0.0150 0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                      <site name="cable4_c1_bot" pos="-0.0150 0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                      <site name="cable4_c2_top" pos="-0.0150 -0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                      <site name="cable4_c2_bot" pos="-0.0150 -0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                      <body name="soft_seg5" pos="0 0 0.08">
+                        <geom name="soft_seg5_geom" type="cylinder" size="0.04 0.0400" rgba="0.85 0.70 0.55 0.9" mass="0.035"/>
+                        <site name="soft_seg5_site" size="0.005" rgba="0 1 0 0.3"/>
+                        <joint name="soft_seg5_bx" type="hinge" axis="1 0 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                        <joint name="soft_seg5_by" type="hinge" axis="0 1 0" range="-0.4 0.4" damping="2.0" stiffness="8.0" springref="0"/>
+                        <joint name="soft_seg5_tw" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="1.5" stiffness="5.0" springref="0"/>
+                        <site name="cable5_c0_top" pos="0.0300 0.0000 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                        <site name="cable5_c0_bot" pos="0.0300 0.0000 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                        <site name="cable5_c1_top" pos="-0.0150 0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                        <site name="cable5_c1_bot" pos="-0.0150 0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                        <site name="cable5_c2_top" pos="-0.0150 -0.0260 0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                        <site name="cable5_c2_bot" pos="-0.0150 -0.0260 -0.0400" size="0.003" rgba="0.6 0.6 0.6 0.5"/>
+                        <body name="soft_ee" pos="0 0 0.08">
+                          <geom name="soft_ee_geom" type="sphere" size="0.025" rgba="1 0.6 0.2 1" mass="0.015"/>
+                          <site name="soft_ee_site" size="0.026" rgba="1 0.6 0.2 0.3"/>
+                          <site name="soft_touch_site" type="sphere" size="0.03" rgba="1 1 0 0.2"/>
+                          <camera name="wrist_cam" pos="0.04 0 0.02" xyaxes="0 -1 0 0 0 1" fovy="90"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+    </body>
+  </worldbody>
+
+  <tendon>
+    <fixed name="tendon_s0_c0" range="0 100">
+      <joint joint="soft_seg0_bx" coef="-0.03000"/>
+      <joint joint="soft_seg0_by" coef="0.00000"/>
+    </fixed>
+    <fixed name="tendon_s0_c1" range="0 100">
+      <joint joint="soft_seg0_bx" coef="0.01500"/>
+      <joint joint="soft_seg0_by" coef="-0.02598"/>
+    </fixed>
+    <fixed name="tendon_s0_c2" range="0 100">
+      <joint joint="soft_seg0_bx" coef="0.01500"/>
+      <joint joint="soft_seg0_by" coef="0.02598"/>
+    </fixed>
+    <fixed name="tendon_s1_c0" range="0 100">
+      <joint joint="soft_seg1_bx" coef="-0.03000"/>
+      <joint joint="soft_seg1_by" coef="0.00000"/>
+    </fixed>
+    <fixed name="tendon_s1_c1" range="0 100">
+      <joint joint="soft_seg1_bx" coef="0.01500"/>
+      <joint joint="soft_seg1_by" coef="-0.02598"/>
+    </fixed>
+    <fixed name="tendon_s1_c2" range="0 100">
+      <joint joint="soft_seg1_bx" coef="0.01500"/>
+      <joint joint="soft_seg1_by" coef="0.02598"/>
+    </fixed>
+    <fixed name="tendon_s2_c0" range="0 100">
+      <joint joint="soft_seg2_bx" coef="-0.03000"/>
+      <joint joint="soft_seg2_by" coef="0.00000"/>
+    </fixed>
+    <fixed name="tendon_s2_c1" range="0 100">
+      <joint joint="soft_seg2_bx" coef="0.01500"/>
+      <joint joint="soft_seg2_by" coef="-0.02598"/>
+    </fixed>
+    <fixed name="tendon_s2_c2" range="0 100">
+      <joint joint="soft_seg2_bx" coef="0.01500"/>
+      <joint joint="soft_seg2_by" coef="0.02598"/>
+    </fixed>
+    <fixed name="tendon_s3_c0" range="0 100">
+      <joint joint="soft_seg3_bx" coef="-0.03000"/>
+      <joint joint="soft_seg3_by" coef="0.00000"/>
+    </fixed>
+    <fixed name="tendon_s3_c1" range="0 100">
+      <joint joint="soft_seg3_bx" coef="0.01500"/>
+      <joint joint="soft_seg3_by" coef="-0.02598"/>
+    </fixed>
+    <fixed name="tendon_s3_c2" range="0 100">
+      <joint joint="soft_seg3_bx" coef="0.01500"/>
+      <joint joint="soft_seg3_by" coef="0.02598"/>
+    </fixed>
+    <fixed name="tendon_s4_c0" range="0 100">
+      <joint joint="soft_seg4_bx" coef="-0.03000"/>
+      <joint joint="soft_seg4_by" coef="0.00000"/>
+    </fixed>
+    <fixed name="tendon_s4_c1" range="0 100">
+      <joint joint="soft_seg4_bx" coef="0.01500"/>
+      <joint joint="soft_seg4_by" coef="-0.02598"/>
+    </fixed>
+    <fixed name="tendon_s4_c2" range="0 100">
+      <joint joint="soft_seg4_bx" coef="0.01500"/>
+      <joint joint="soft_seg4_by" coef="0.02598"/>
+    </fixed>
+    <fixed name="tendon_s5_c0" range="0 100">
+      <joint joint="soft_seg5_bx" coef="-0.03000"/>
+      <joint joint="soft_seg5_by" coef="0.00000"/>
+    </fixed>
+    <fixed name="tendon_s5_c1" range="0 100">
+      <joint joint="soft_seg5_bx" coef="0.01500"/>
+      <joint joint="soft_seg5_by" coef="-0.02598"/>
+    </fixed>
+    <fixed name="tendon_s5_c2" range="0 100">
+      <joint joint="soft_seg5_bx" coef="0.01500"/>
+      <joint joint="soft_seg5_by" coef="0.02598"/>
+    </fixed>
+  </tendon>
+
+  <contact>
+    <pair geom1="soft_ee_geom" geom2="fragile0_geom" friction="0.3 0.3 0.01" solimp="0.5 0.8 0.02" solref="0.04 0.5"/>
+    <pair geom1="soft_ee_geom" geom2="fragile1_geom" friction="0.3 0.3 0.01" solimp="0.5 0.8 0.02" solref="0.04 0.5"/>
+    <pair geom1="soft_ee_geom" geom2="fragile2_geom" friction="0.3 0.3 0.01" solimp="0.5 0.8 0.02" solref="0.04 0.5"/>
+    <pair geom1="soft_ee_geom" geom2="table_top" friction="0.3 0.3 0.01" solimp="0.5 0.8 0.02"/>
+    <exclude body1="soft_seg0" body2="fragile_sphere0"/>
+    <exclude body1="soft_seg0" body2="fragile_sphere1"/>
+    <exclude body1="soft_seg0" body2="fragile_sphere2"/>
+    <exclude body1="soft_seg1" body2="fragile_sphere0"/>
+    <exclude body1="soft_seg1" body2="fragile_sphere1"/>
+    <exclude body1="soft_seg1" body2="fragile_sphere2"/>
+    <exclude body1="soft_seg2" body2="fragile_sphere0"/>
+    <exclude body1="soft_seg2" body2="fragile_sphere1"/>
+    <exclude body1="soft_seg2" body2="fragile_sphere2"/>
+    <exclude body1="soft_seg3" body2="fragile_sphere0"/>
+    <exclude body1="soft_seg3" body2="fragile_sphere1"/>
+    <exclude body1="soft_seg3" body2="fragile_sphere2"/>
+    <exclude body1="soft_seg4" body2="fragile_sphere0"/>
+    <exclude body1="soft_seg4" body2="fragile_sphere1"/>
+    <exclude body1="soft_seg4" body2="fragile_sphere2"/>
+    <exclude body1="soft_seg5" body2="fragile_sphere0"/>
+    <exclude body1="soft_seg5" body2="fragile_sphere1"/>
+    <exclude body1="soft_seg5" body2="fragile_sphere2"/>
+  </contact>
+
+  <actuator>
+    <motor name="tendon_s0_c0_act" tendon="tendon_s0_c0" gear="1" ctrlrange="0 50" forcerange="0 50"/>
+    <motor name="tendon_s0_c1_act" tendon="tendon_s0_c1" gear="1" ctrlrange="0 50" forcerange="0 50"/>
+    <motor name="tendon_s0_c2_act" tendon="tendon_s0_c2" gear="1" ctrlrange="0 50" forcerange="0 50"/>
+    <motor name="tendon_s1_c0_act" tendon="tendon_s1_c0" gear="1" ctrlrange="0 45" forcerange="0 45"/>
+    <motor name="tendon_s1_c1_act" tendon="tendon_s1_c1" gear="1" ctrlrange="0 45" forcerange="0 45"/>
+    <motor name="tendon_s1_c2_act" tendon="tendon_s1_c2" gear="1" ctrlrange="0 45" forcerange="0 45"/>
+    <motor name="tendon_s2_c0_act" tendon="tendon_s2_c0" gear="1" ctrlrange="0 40" forcerange="0 40"/>
+    <motor name="tendon_s2_c1_act" tendon="tendon_s2_c1" gear="1" ctrlrange="0 40" forcerange="0 40"/>
+    <motor name="tendon_s2_c2_act" tendon="tendon_s2_c2" gear="1" ctrlrange="0 40" forcerange="0 40"/>
+    <motor name="tendon_s3_c0_act" tendon="tendon_s3_c0" gear="1" ctrlrange="0 35" forcerange="0 35"/>
+    <motor name="tendon_s3_c1_act" tendon="tendon_s3_c1" gear="1" ctrlrange="0 35" forcerange="0 35"/>
+    <motor name="tendon_s3_c2_act" tendon="tendon_s3_c2" gear="1" ctrlrange="0 35" forcerange="0 35"/>
+    <motor name="tendon_s4_c0_act" tendon="tendon_s4_c0" gear="1" ctrlrange="0 30" forcerange="0 30"/>
+    <motor name="tendon_s4_c1_act" tendon="tendon_s4_c1" gear="1" ctrlrange="0 30" forcerange="0 30"/>
+    <motor name="tendon_s4_c2_act" tendon="tendon_s4_c2" gear="1" ctrlrange="0 30" forcerange="0 30"/>
+    <motor name="tendon_s5_c0_act" tendon="tendon_s5_c0" gear="1" ctrlrange="0 25" forcerange="0 25"/>
+    <motor name="tendon_s5_c1_act" tendon="tendon_s5_c1" gear="1" ctrlrange="0 25" forcerange="0 25"/>
+    <motor name="tendon_s5_c2_act" tendon="tendon_s5_c2" gear="1" ctrlrange="0 25" forcerange="0 25"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="soft_seg0_bx_pos" joint="soft_seg0_bx"/>
+    <jointpos name="soft_seg0_by_pos" joint="soft_seg0_by"/>
+    <jointpos name="soft_seg0_tw_pos" joint="soft_seg0_tw"/>
+    <jointpos name="soft_seg1_bx_pos" joint="soft_seg1_bx"/>
+    <jointpos name="soft_seg1_by_pos" joint="soft_seg1_by"/>
+    <jointpos name="soft_seg1_tw_pos" joint="soft_seg1_tw"/>
+    <jointpos name="soft_seg2_bx_pos" joint="soft_seg2_bx"/>
+    <jointpos name="soft_seg2_by_pos" joint="soft_seg2_by"/>
+    <jointpos name="soft_seg2_tw_pos" joint="soft_seg2_tw"/>
+    <jointpos name="soft_seg3_bx_pos" joint="soft_seg3_bx"/>
+    <jointpos name="soft_seg3_by_pos" joint="soft_seg3_by"/>
+    <jointpos name="soft_seg3_tw_pos" joint="soft_seg3_tw"/>
+    <jointpos name="soft_seg4_bx_pos" joint="soft_seg4_bx"/>
+    <jointpos name="soft_seg4_by_pos" joint="soft_seg4_by"/>
+    <jointpos name="soft_seg4_tw_pos" joint="soft_seg4_tw"/>
+    <jointpos name="soft_seg5_bx_pos" joint="soft_seg5_bx"/>
+    <jointpos name="soft_seg5_by_pos" joint="soft_seg5_by"/>
+    <jointpos name="soft_seg5_tw_pos" joint="soft_seg5_tw"/>
+    <jointvel name="soft_seg0_bx_vel" joint="soft_seg0_bx"/>
+    <jointvel name="soft_seg0_by_vel" joint="soft_seg0_by"/>
+    <jointvel name="soft_seg0_tw_vel" joint="soft_seg0_tw"/>
+    <jointvel name="soft_seg1_bx_vel" joint="soft_seg1_bx"/>
+    <jointvel name="soft_seg1_by_vel" joint="soft_seg1_by"/>
+    <jointvel name="soft_seg1_tw_vel" joint="soft_seg1_tw"/>
+    <jointvel name="soft_seg2_bx_vel" joint="soft_seg2_bx"/>
+    <jointvel name="soft_seg2_by_vel" joint="soft_seg2_by"/>
+    <jointvel name="soft_seg2_tw_vel" joint="soft_seg2_tw"/>
+    <jointvel name="soft_seg3_bx_vel" joint="soft_seg3_bx"/>
+    <jointvel name="soft_seg3_by_vel" joint="soft_seg3_by"/>
+    <jointvel name="soft_seg3_tw_vel" joint="soft_seg3_tw"/>
+    <jointvel name="soft_seg4_bx_vel" joint="soft_seg4_bx"/>
+    <jointvel name="soft_seg4_by_vel" joint="soft_seg4_by"/>
+    <jointvel name="soft_seg4_tw_vel" joint="soft_seg4_tw"/>
+    <jointvel name="soft_seg5_bx_vel" joint="soft_seg5_bx"/>
+    <jointvel name="soft_seg5_by_vel" joint="soft_seg5_by"/>
+    <jointvel name="soft_seg5_tw_vel" joint="soft_seg5_tw"/>
+    <framepos name="soft_ee_pos" objtype="body" objname="soft_ee"/>
+    <framequat name="soft_ee_quat" objtype="body" objname="soft_ee"/>
+    <framelinvel name="soft_ee_linvel" objtype="body" objname="soft_ee"/>
+    <touch name="soft_touch" site="soft_touch_site"/>
+    <accelerometer name="soft_ee_accel" site="soft_ee_site"/>
+    <tendonpos name="tendon_s0_len" tendon="tendon_s0_c0"/>
+    <tendonpos name="tendon_s1_len" tendon="tendon_s1_c0"/>
+    <tendonpos name="tendon_s2_len" tendon="tendon_s2_c0"/>
+    <tendonpos name="tendon_s3_len" tendon="tendon_s3_c0"/>
+    <tendonpos name="tendon_s4_len" tendon="tendon_s4_c0"/>
+    <tendonpos name="tendon_s5_len" tendon="tendon_s5_c0"/>
+  </sensor>
+
+</mujoco>
